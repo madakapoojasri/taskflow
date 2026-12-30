@@ -77,5 +77,9 @@ public class TaskService {
         task.setDueDate(request.dueDate());
         task.setPriority(request.priority() != null ? request.priority() : Priority.MEDIUM);
         task.setCategory(request.category());
+        // If no status is sent, keep the current one (new tasks start as PENDING)
+        if (request.status() != null) {
+            task.setStatus(request.status());
+        }
     }
 }

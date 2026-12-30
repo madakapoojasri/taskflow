@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/authContext";
 import ThemeToggle from "./ThemeToggle";
 
@@ -8,7 +8,10 @@ function Sidebar() {
   const { logout } = useAuth();
   const [open, setOpen] = useState(false);
 
-  const links = ["Dashboard"];
+  const links = [
+    { label: "Dashboard", to: "/dashboard" },
+    { label: "Calendar", to: "/calendar" },
+  ];
 
   // Close the drawer with the Escape key
   useEffect(() => {
@@ -58,14 +61,17 @@ function Sidebar() {
         <div className="sidebar-logo">✓ TaskFlow</div>
 
         <nav className="sidebar-nav">
-          {links.map((link, index) => (
-            <button
-              key={link}
-              className={index === 0 ? "nav-item active" : "nav-item"}
+          {links.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              className={({ isActive }) =>
+                isActive ? "nav-item active" : "nav-item"
+              }
               onClick={() => setOpen(false)}
             >
-              {link}
-            </button>
+              {link.label}
+            </NavLink>
           ))}
         </nav>
 

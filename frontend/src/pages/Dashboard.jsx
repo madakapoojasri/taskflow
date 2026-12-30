@@ -17,6 +17,7 @@ import { useToast } from "../context/toastContext";
 const FILTERS = [
   "All",
   "Pending",
+  "In Progress",
   "Completed",
   "Overdue",
   "Today",
@@ -39,11 +40,13 @@ const matchesFilter = (task, filter, today) => {
   switch (filter) {
     case "Pending":
       return task.status === "PENDING";
+    case "In Progress":
+      return task.status === "IN_PROGRESS";
     case "Completed":
       return task.status === "COMPLETED";
     case "Overdue":
       return (
-        task.status === "PENDING" && task.dueDate && task.dueDate < today
+        task.status !== "COMPLETED" && task.dueDate && task.dueDate < today
       );
     case "Today":
       return task.dueDate === today;
@@ -143,7 +146,7 @@ function Dashboard() {
           : "Task moved back to pending"
       );
     } catch (err) {
-      setActionError(getErrorMessage(err));
+      toast.error(getErrorMessage(err));
     }
   };
 
@@ -154,7 +157,7 @@ function Dashboard() {
       setTasks((prev) => prev.filter((t) => t.id !== id));
       toast.success("Task deleted");
     } catch (err) {
-      setActionError(getErrorMessage(err));
+      toast.error(getErrorMessage(err));
     }
   };
 
@@ -193,7 +196,8 @@ function Dashboard() {
 
   const total = tasks.length;
   const completed = tasks.filter((t) => t.status === "COMPLETED").length;
-  const pending = total - completed;
+  const inProgress = tasks.filter((t) => t.status === "IN_PROGRESS").length;
+  const pending = total - completed - inProgress;
 
   return (
     <div className="dashboard">
@@ -205,6 +209,7 @@ function Dashboard() {
         <div className="stats">
           <StatCard label="Total" value={loading ? "–" : total} />
           <StatCard label="Pending" value={loading ? "–" : pending} />
+          <StatCard label="In Progress" value={loading ? "–" : inProgress} />
           <StatCard label="Done" value={loading ? "–" : completed} />
         </div>
 

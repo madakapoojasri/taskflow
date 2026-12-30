@@ -1,5 +1,5 @@
 package com.todolist.backend.entity;
 
 public enum TaskStatus {
-    PENDING, COMPLETED
+    PENDING, IN_PROGRESS, COMPLETED
 }

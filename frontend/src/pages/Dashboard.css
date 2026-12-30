@@ -67,7 +67,7 @@
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
   margin-bottom: 32px;
 }
@@ -520,6 +520,7 @@ button:disabled {
   }
 
   .stats {
+    grid-template-columns: repeat(2, 1fr);
     gap: 10px;
   }
 
@@ -716,4 +717,8 @@ button:disabled {
     width: auto;
     bottom: 12px;
   }
+}
+
+a.nav-item {
+  text-decoration: none;
 }

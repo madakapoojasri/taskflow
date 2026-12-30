@@ -3,6 +3,8 @@ package com.todolist.backend.entity;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "tasks")
@@ -25,7 +27,8 @@ public class Task {
     private Priority priority = Priority.MEDIUM;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @JdbcTypeCode(SqlTypes.VARCHAR) // plain text column, not a MySQL ENUM
+    @Column(nullable = false, length = 20)
     private TaskStatus status = TaskStatus.PENDING;
 
     @Column(length = 50)

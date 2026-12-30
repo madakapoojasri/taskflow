@@ -1,6 +1,7 @@
 package com.todolist.backend.dto;
 
 import com.todolist.backend.entity.Priority;
+import com.todolist.backend.entity.TaskStatus;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
@@ -18,6 +19,8 @@ public record TaskRequest(
         Priority priority,
 
         @Size(max = 50, message = "Category must be at most 50 characters")
-        String category
+        String category,
+
+        TaskStatus status
 ) {
 }

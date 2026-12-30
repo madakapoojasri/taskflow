@@ -1,14 +1,15 @@
 import { getErrorMessage } from "../services/api";
 import { useState } from "react";
 
-function AddTaskModal({ task, onClose, onSave, onUpdate }) {
+function AddTaskModal({ task, defaultDueDate = "", onClose, onSave, onUpdate }) {
   const isEditing = task !== null;
   const [form, setForm] = useState({
     title: task?.title ?? "",
     description: task?.description ?? "",
     category: task?.category ?? "College",
     priority: task?.priority ?? "MEDIUM",
-    dueDate: task?.dueDate ?? "",
+    dueDate: task?.dueDate ?? defaultDueDate,
+    status: task?.status ?? "PENDING",
   });
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -110,6 +111,20 @@ function AddTaskModal({ task, onClose, onSave, onUpdate }) {
                 <option value="HIGH">High</option>
               </select>
             </div>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="status">Status</label>
+            <select
+              id="status"
+              name="status"
+              value={form.status}
+              onChange={handleChange}
+            >
+              <option value="PENDING">Pending</option>
+              <option value="IN_PROGRESS">In Progress</option>
+              <option value="COMPLETED">Completed</option>
+            </select>
           </div>
 
           <div className="form-group">
