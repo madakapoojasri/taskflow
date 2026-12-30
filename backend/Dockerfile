@@ -16,4 +16,10 @@ WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
 
 # Keep memory use inside small free-tier containers
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=65", "-XX:+UseSerialGC", "-jar", "app.jar"]
+ENTRYPOINT ["java", \
+  "-XX:TieredStopAtLevel=1", \
+  "-XX:MaxRAMPercentage=70", \
+  "-XX:+UseSerialGC", \
+  "-Xss512k", \
+  "-XX:MaxMetaspaceSize=160m", \
+  "-jar", "app.jar"]
